@@ -1,6 +1,6 @@
 # gnl-fuzz: 내 get_next_line을 퍼징으로 다시 검증하기
 
-42 Tokyo에서 작성한 `get_next_line`을 **커버리지 기반 퍼징(libFuzzer, AFL++)**으로 다시 검증한 기록입니다.
+42 Tokyo에서 작성한 [`get_next_line`](../get_next_line/)을 **커버리지 기반 퍼징(libFuzzer, AFL++)**으로 다시 검증한 기록입니다.
 크래시만 보는 대신, **"반환 결과가 맞는가"를 자동으로 판정하는 정확성 오라클**을 붙였습니다.
 
 > 작업 방식: 퍼징 하네스·Makefile·README는 AI 코딩 도구(Claude)와 함께 작성했습니다. 대상 코드(`targets/`)는 42 과제 때 직접 작성한 원본입니다.

@@ -7,11 +7,23 @@
 | Rank | 과제 | 이 저장소 | 비고 |
 |---|---|---|---|
 | 00 | libft | [libft/](libft/) | 필수 34개 함수, libc 대조 테스트 2,402건 통과 |
-| 01 | get_next_line | [get_next_line/](get_next_line/) | 퍼징 검증은 [gnl-fuzz](https://github.com/tkcjsrn1/gnl-fuzz) |
+| 01 | get_next_line | [get_next_line/](get_next_line/) | 본인 테스트 5종 통과, 퍼징 검증은 [gnl-fuzz/](gnl-fuzz/) |
 | 01 | ft_printf | [ft_printf/](ft_printf/) | `cspdiuxX%` 지원, printf 대조 18건 중 17건 일치 |
 | 01 | Born2beroot | 없음 | 가상머신 서버 설정 과제(코드 산출물 없음) |
 | 02 | push_swap, pipex, minitalk, so_long | 없음 | 수행했으나 원본 코드 보관본 없음 |
 | 02 | Exam Rank 02 연습 | [exam_rank02/](exam_rank02/) | `first_word` |
+
+## 저장소 구조
+
+```text
+42-cursus/
+├── libft/          # C 표준 라이브러리 재구현 (필수 34개 함수)
+├── get_next_line/  # 파일 디스크립터 한 줄 읽기 + 테스트 5종
+├── ft_printf/      # printf 핵심 서식 지정자 구현 (cspdiuxX%)
+├── gnl-fuzz/       # get_next_line libFuzzer / AFL++ 퍼징 하네스 및 버그 분석
+├── exam_rank02/    # Exam Rank 02 연습 (first_word)
+└── verification/   # libft / ft_printf libc 대조 재검증 테스트
+```
 
 42 인트라 계정이 비활성화되어 제출 저장소(vogsphere)에 접근할 수 없어서, 개인 PC에 남아 있던 사본으로 복원했습니다. 원본이 남아 있지 않은 과제는 올리지 않았습니다. 사본 일부는 Windows에서 편집된 흔적(CRLF 줄바꿈, 대소문자만 다른 파일명 충돌)이 있어 Linux 빌드를 위해 최소한으로 손봤고, 바꾼 내용은 각 과제 README의 "복원 메모"에 모두 적었습니다. 함수 로직은 바꾸지 않았습니다(예외: ft_printf의 사용하지 않는 변수 1개 삭제).
 
@@ -25,7 +37,7 @@
 | `cc -Wall -Wextra -Werror` 빌드 | 세 과제 모두 통과 |
 | libft vs libc 대조 (ASan + UBSan) | 2,402건 통과. UBSan이 `ft_itoa`의 정의되지 않은 동작 1건 검출 (아래) |
 | ft_printf vs printf 대조 (ASan + UBSan) | 18건 중 17건 일치. 1건은 의도한 설계 차이 |
-| get_next_line | 본인 테스트 5종 통과, 퍼징으로 과거 버전 버그 2건 발견 (gnl-fuzz) |
+| get_next_line | 본인 테스트 5종 통과, 퍼징으로 과거 버전 버그 2건 발견 및 최종본 7,150만 회 무결점 확인 ([gnl-fuzz/](gnl-fuzz/)) |
 
 ### 다시 보며 찾은 것: `ft_itoa`의 정의되지 않은 동작
 
@@ -40,10 +52,16 @@ if (n < 0)
 
 ## 검증 코드
 
-`verification/`의 테스트는 재검증을 위해 새로 작성한 코드이며, 과제 제출물이 아닙니다.
+`verification/`과 `gnl-fuzz/`는 재검증을 위해 새로 작성한 코드이며, 과제 제출물이 아닙니다.
 
 ```bash
+# libft / ft_printf libc 대조 테스트
 cd verification
 cc -fsanitize=address,undefined test_libft.c ../libft/*.c -I../libft -lbsd -o test_libft && ./test_libft
 cc -fsanitize=address,undefined test_printf.c ../ft_printf/*.c -I../ft_printf -o test_printf && ./test_printf
+
+# get_next_line 퍼징 검증 (Linux / WSL + clang)
+cd ../gnl-fuzz
+make run                               # 최종 버전, BUFFER_SIZE=42
+make run SRC_DIR=targets/v1_2025-08-14 # 과거 버전 버그 재현
 ```

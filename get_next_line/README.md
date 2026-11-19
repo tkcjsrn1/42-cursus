@@ -23,7 +23,7 @@ cc -D BUFFER_SIZE=42 -I.. test1_basic.c ../get_next_line.c ../get_next_line_util
 
 ## 퍼징으로 다시 검증
 
-이 구현을 libFuzzer와 AFL++로 다시 검증한 기록은 별도 저장소 [gnl-fuzz](https://github.com/tkcjsrn1/gnl-fuzz)에 있습니다. 2025년 8월 중간 버전에서 EOF 이후 재호출 시 use-after-free와 메모리 누수를 찾았고, 이 저장소의 최종 버전에서는 두 문제가 모두 고쳐져 있습니다.
+이 구현을 libFuzzer와 AFL++로 다시 검증한 기록은 이 저장소의 [gnl-fuzz/](../gnl-fuzz/) 폴더에 있습니다. 2025년 8월 중간 버전에서 EOF 이후 재호출 시 use-after-free와 메모리 누수를 찾았고, 이 저장소의 최종 버전에서는 두 문제가 모두 고쳐져 있습니다.
 
 ## 복원 메모
 
